@@ -1,0 +1,361 @@
+﻿{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<style>
+
+@media print {
+
+    /* Hide Everything */
+    body * {
+        visibility: hidden !important;
+    }
+
+    /* Show Only Invoice */
+    #print-area,
+    #print-area * {
+        visibility: visible !important;
+    }
+
+    /* Print Area Position */
+    #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 10px;
+        margin: 0;
+        background: white !important;
+    }
+
+    /* Hide Button */
+    .print-btn {
+        display: none !important;
+    }
+
+    /* Remove AdminLTE Elements */
+    .app-sidebar,
+    .app-header,
+    .app-footer,
+    .breadcrumb,
+    .main-sidebar,
+    .main-header,
+    .main-footer,
+    .navbar,
+    .content-header {
+        display: none !important;
+    }
+
+    /* Remove Shadows */
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Table Print Fix */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd !important;
+        padding: 8px !important;
+    }
+
+    /* Prevent Second Blank Page */
+    html,
+    body {
+        width: 100%;
+        height: auto !important;
+        overflow: hidden !important;
+        background: #fff !important;
+    }
+
+    /* Single Page */
+    @page {
+        size: A4;
+        margin: 5mm;
+    }
+
+}
+
+</style>
+
+<main class="app-main">
+
+<div class="container mt-4">
+
+<!-- PRINT AREA START -->
+<div id="print-area">
+
+<div class="card shadow-lg" style="border-radius:15px; overflow:hidden;">
+
+<!-- HEADER -->
+<div class="card-header text-white text-center"
+     style="background: linear-gradient(45deg, #ff7a00, #ffb347);">
+
+    <h2 class="mb-1">
+        Bharat Hotel Invoice
+    </h2>
+
+    <small>
+        Luxury Stay Management
+    </small>
+
+</div>
+
+<div class="card-body">
+
+<!-- HOTEL + INVOICE -->
+<div class="row mb-4">
+
+    <div class="col-md-6">
+
+        <h5 class="text-warning">
+            <strong>Hotel Details</strong>
+        </h5>
+
+        <p>
+            <strong>Bharat Palace</strong><br>
+            Neemuch, India<br>
+            📞 +91 7489002513<br>
+            ✉ bharatpalace@gmail.com
+        </p>
+
+    </div>
+
+    <div class="col-md-6 text-end">
+
+        <h5 class="text-warning">
+            <strong>Invoice</strong>
+        </h5>
+
+        <p>
+
+            Invoice ID:
+            <strong>#{{ booking.id }}</strong><br>
+
+            Date:
+            {{ booking.actual_checkout }}<br>
+
+            Status:
+
+            {% if booking.payment_status == "paid" %}
+
+                <span class="badge bg-success">
+                    Paid
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-warning">
+                    Pending
+                </span>
+
+            {% endif %}
+
+        </p>
+
+    </div>
+
+</div>
+
+<hr>
+
+<!-- CUSTOMER + BOOKING -->
+<div class="row mb-4">
+
+    <div class="col-md-6">
+
+        <h5 class="text-warning">
+            <strong>Customer Info</strong>
+        </h5>
+
+        <p>
+            Name: {{ booking.name }}<br>
+            Email: {{ booking.email }}<br>
+            Adults: {{ booking.adult }}<br>
+            Children: {{ booking.child }}
+        </p>
+
+    </div>
+
+    <div class="col-md-6 text-end">
+
+        <h5 class="text-warning">
+            <strong>Booking Info</strong>
+        </h5>
+
+        <p>
+            Room:
+            {{ booking.room.room_number }}
+            -
+            {{ booking.room.room_type.name }}<br>
+
+            Check-in:
+            {{ booking.checkin }}<br>
+
+            Checkout:
+            {{ booking.actual_checkout }}
+        </p>
+
+    </div>
+
+</div>
+
+<hr>
+
+<!-- BILL TABLE -->
+<div class="table-responsive">
+
+<table class="table table-bordered text-center">
+
+    <thead style="background:#ff7a00; color:white;">
+
+        <tr>
+            <th>#</th>
+            <th>Description</th>
+            <th>Days</th>
+            <th>Price / Day</th>
+            <th>Total</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <!-- ROOM -->
+        <tr>
+
+            <td>1</td>
+
+            <td>
+                Room Charges
+                ({{ booking.room.room_type.name }})
+            </td>
+
+            <td>
+                {{ days }}
+            </td>
+
+            <td>
+                ₹{{ booking.room.room_price }}
+            </td>
+
+            <td>
+                ₹{{ room_total }}
+            </td>
+
+        </tr>
+
+        <!-- FOOD -->
+        <tr>
+
+            <td>2</td>
+
+            <td>
+                Food Charges
+            </td>
+
+            <td>
+                {{ days }}
+            </td>
+
+            <td>
+                ₹{{ booking.room.food_price }}
+            </td>
+
+            <td>
+                ₹{{ food_total }}
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+</div>
+
+<!-- TOTAL -->
+<div class="row mt-4">
+
+    <div class="col-md-6"></div>
+
+    <div class="col-md-6">
+
+        <table class="table">
+
+            <tr>
+                <th>Subtotal:</th>
+                <td>₹{{ subtotal }}</td>
+            </tr>
+
+            <tr>
+                <th>Tax (5%):</th>
+                <td>₹{{ tax }}</td>
+            </tr>
+
+            <tr style="background:#ffefdb;">
+
+                <th>Total Amount:</th>
+
+                <td>
+                    <strong>
+                        ₹{{ total }}
+                    </strong>
+                </td>
+
+                
+               
+
+            </tr>
+
+        </table>
+
+         <p class="thank-you-text">
+            Thank you for staying with us ❤️
+        </p>
+
+    </div>
+
+</div>
+
+<hr>
+
+<!-- FOOTER -->
+<!-- FOOTER -->
+<div class="text-center mt-4 footer-print">
+
+
+    <button onclick="printInvoice()" 
+            class="btn btn-warning print-btn">
+        Print Bill
+    </button>
+
+</div>
+
+</div>
+</div>
+
+</div>
+<!-- PRINT AREA END -->
+
+</div>
+
+</main>
+
+<script>
+
+function printInvoice() {
+
+    window.print();
+
+}
+
+</script>
+
+{% endblock %}

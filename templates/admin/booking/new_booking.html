@@ -1,0 +1,237 @@
+{% extends 'admin/base.html' %}
+
+{% block main_content %}
+
+<main class="app-main">
+
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <h3>New Booking</h3>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="container-fluid">
+
+            <div class="row">
+
+                <!-- LEFT SIDE FORM -->
+                <div class="col-md-6">
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Add New Booking</h3>
+                        </div>
+
+                        <div class="card-body">
+
+                            <form method="post">
+                                {% csrf_token %}
+
+                                <div class="row">
+
+                                    <!-- SELECT CUSTOMER -->
+                                    <div class="col-md-12">
+                                        <label>Select Customer</label>
+                                        <select name="customer" class="form-control">
+                                            <option value="">New Customer</option>
+                                            {% for c in customers %}
+                                            <option value="{{ c.id }}">
+                                                {{ c.name }} ({{ c.phone }})
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <!-- Name -->
+                                    <div class="col-md-6 mt-3">
+                                        <label>Name</label>
+                                        <input type="text" class="form-control" name="name" required>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="col-md-6 mt-3">
+                                        <label>Email</label>
+                                        <input type="email" class="form-control" name="email" required>
+                                    </div>
+
+                                    <!-- ✅ Phone (NEW) -->
+                                    <div class="col-md-6 mt-3">
+                                        <label>Phone</label>
+                                        <input type="text" class="form-control" name="phone" required>
+                                    </div>
+
+                                    <!-- Check In -->
+                                    <div class="col-md-6 mt-3">
+                                        <label>Check In</label>
+                                        <input type="date" class="form-control" name="checkin" required>
+                                    </div>
+
+                                    <!-- Check Out -->
+                                    <div class="col-md-6 mt-3">
+                                        <label>Check Out</label>
+                                        <input type="date" class="form-control" name="checkout" required>
+                                    </div>
+
+                                    <!-- Adults -->
+                                    <div class="col-md-6 mt-3">
+                                        <label>Adults</label>
+                                        <select class="form-control" name="adult">
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Children -->
+                                    <div class="col-md-6 mt-3">
+                                        <label>Children</label>
+                                        <select class="form-control" name="child">
+                                            <option value="0">0</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Room Type -->
+                                    <div class="col-md-12 mt-3">
+                                        <label>Select Room Type</label>
+                                        <select name="room_type" class="form-control" required>
+                                            <option value="">Select Room Type</option>
+                                            {% for type in room_types %}
+                                            <option value="{{ type.id }}">{{ type.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <!-- Message -->
+                                    <div class="col-md-12 mt-3">
+                                        <label>Special Request</label>
+                                        <textarea class="form-control" name="message"></textarea>
+                                    </div>
+
+                                </div>
+
+                                <button class="btn btn-primary mt-4 w-100">Book Now</button>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE TABLE -->
+                <div class="col-md-6">
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Bookings</h3>
+                        </div>
+
+                        <div class="card-body table-responsive">
+
+                            <table class="table table-bordered table-hover">
+
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th> <!-- NEW -->
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Adult</th>
+                                        <th>Child</th>
+                                        <th>Room Type</th>
+                                        <th>Room No</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for booking in bookings %}
+                                    <tr>
+                                        <td>{{ booking.id }}</td>
+                                        <td>{{ booking.name }}</td>
+                                        <td>{{ booking.email }}</td>
+
+                                        <!-- ✅ Phone -->
+                                        <td>
+                                            {% if booking.customer %}
+                                                {{ booking.customer.phone }}
+                                            {% else %}
+                                                -
+                                            {% endif %}
+                                        </td>
+
+                                        <td>{{ booking.checkin }}</td>
+                                        <td>{{ booking.checkout }}</td>
+                                        <td>{{ booking.adult }}</td>
+                                        <td>{{ booking.child }}</td>
+
+                                        <!-- Room Type -->
+                                        <td>
+                                            {% if booking.room_type %}
+                                                {{ booking.room_type.name }}
+                                            {% else %}
+                                                -
+                                            {% endif %}
+                                        </td>
+
+                                        <!-- Room -->
+                                        <td>
+                                            {% if booking.room %}
+                                                {{ booking.room.room_number }}
+                                            {% else %}
+                                                Not Assigned
+                                            {% endif %}
+                                        </td>
+
+                                        <!-- Status -->
+                                        <td>
+                                            {% if booking.status == "pending" %}
+                                                <span class="badge bg-warning">Pending</span>
+                                            {% elif booking.status == "confirmed" %}
+                                                <span class="badge bg-success">Confirmed</span>
+                                            {% elif booking.status == "cancelled" %}
+                                                <span class="badge bg-danger">Cancelled</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">{{ booking.status }}</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <!-- Action -->
+                                        <td>
+                                            <a href="{% url 'delete_booking' booking.id %}"
+                                               class="btn btn-danger btn-sm">
+                                               Delete
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="12" class="text-center">
+                                            No Booking Found
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+
+                            </table>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+{% endblock %}

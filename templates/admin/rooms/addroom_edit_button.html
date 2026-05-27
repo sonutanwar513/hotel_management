@@ -1,0 +1,153 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<main class="app-main">
+
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <h3>Edit Room</h3>
+    </div>
+  </div>
+
+  <div class="app-content">
+    <div class="container-fluid">
+
+      <div class="row">
+        <div class="col-md-6">
+
+          <div class="card card-warning card-outline">
+
+            <div class="card-header">
+              <h3 class="card-title">Edit Room</h3>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+
+              <div class="card-body">
+
+                <!-- Room Number -->
+                <div class="mb-3">
+                  <label>Room Number</label>
+                  <input type="text" class="form-control" name="room_number" value="{{ room.room_number }}">
+                </div>
+
+                <!-- Room Type -->
+                <div class="mb-3">
+                  <label>Room Type</label>
+                  <select name="room_type" class="form-control">
+                    {% for type in room_types %}
+                   <option value="{{ type.id }}" 
+                    {% if room and room.room_type and room.room_type.id == type.id %}selected{% endif %}>
+                      {{ type.name }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <!-- Capacity -->
+                <div class="mb-3">
+                  <label>Room Capacity</label>
+                  <div class="row">
+                    <div class="col">
+                      <input type="number" class="form-control" name="adults" value="{{ room.adults }}">
+                    </div>
+                    <div class="col">
+                      <input type="number" class="form-control" name="children" value="{{ room.children }}">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bed Type -->
+                <div class="mb-3">
+                  <label>Bed Type</label><br>
+
+                  <input type="checkbox" name="bed_single" {% if "Single" in room.bed_type %}checked{% endif %}> Single
+
+                  <input type="checkbox" name="bed_double" {% if "Double" in room.bed_type %}checked{% endif %}> Double
+
+                  <input type="checkbox" name="bed_triple" {% if "Triple" in room.bed_type %}checked{% endif %}> Triple
+                </div>
+
+                <!-- Facilities -->
+                <div class="mb-3">
+                  <label>Facilities</label><br>
+
+                  <input type="checkbox" name="ac" {% if "AC" in room.facilities %}checked{% endif %}> AC
+
+                  <input type="checkbox" name="non_ac" {% if "Non-AC" in room.facilities %}checked{% endif %}> Non-AC
+
+                  <input type="checkbox" name="tv" {% if "TV" in room.facilities %}checked{% endif %}> TV
+
+                  <input type="checkbox" name="wifi" {% if "WiFi" in room.facilities %}checked{% endif %}> WiFi
+
+                  <input type="checkbox" name="gym" {% if "Gym" in room.facilities %}checked{% endif %}> Gym
+
+                  <input type="checkbox" name="parking" {% if "Parking" in room.facilities %}checked{% endif %}> Parking
+                </div>
+
+                <!-- Food -->
+                <div class="mb-3">
+                  <label>Food Options</label><br>
+
+                  <input type="checkbox" name="breakfast" {% if "Breakfast" in room.food %}checked{% endif %}> Breakfast
+
+                  <input type="checkbox" name="lunch" {% if "Lunch" in room.food %}checked{% endif %}> Lunch
+
+                  <input type="checkbox" name="dinner" {% if "Dinner" in room.food %}checked{% endif %}> Dinner
+
+                  <input type="checkbox" name="all_meals" {% if "All Meals" in room.food %}checked{% endif %}> All Meals
+                </div>
+
+                <!-- Room Price -->
+                <div class="mb-3">
+                  <label>Room Price</label>
+                  <input type="number" class="form-control" name="room_price" value="{{ room.room_price }}">
+                </div>
+
+                <!-- Food Price -->
+                <div class="mb-3">
+                  <label>Food Price</label>
+                  <input type="number" class="form-control" name="food_price" value="{{ room.food_price }}">
+                </div>
+
+                <!-- Total -->
+                <div class="mb-3">
+                  <label>Total Amount</label>
+                  <input type="number" class="form-control" value="{{ room.total_amount }}" readonly>
+                </div>
+
+                <!-- Image -->
+                <div class="mb-3">
+                  <label>Room Image</label>
+                  <input type="file" class="form-control" name="room_image">
+                </div>
+
+                <!-- Status -->
+                <div class="mb-3 form-check">
+                  <input type="checkbox" name="featured" {% if room.featured %}checked{% endif %}>
+                  <label class="form-check-label">Not Available</label>
+                </div>
+
+              </div>
+
+              <div class="card-footer">
+                <button type="submit" class="btn btn-warning">Update</button>
+                <a href="#" class="btn btn-secondary">Cancel</a>
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+{% endblock %}

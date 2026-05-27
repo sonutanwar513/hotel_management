@@ -1,0 +1,176 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<main class="app-main">
+
+    <div class="container-fluid pt-3">
+
+        <div class="row">
+
+            <!-- Left Side Feedback Form -->
+            <div class="col-md-4">
+                <div class="card card-info card-outline mb-4">
+
+                    <div class="card-header">
+                        <div class="card-title">Customer Feedback</div>
+                    </div>
+
+                    <!-- ✅ IMPROVED FORM -->
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label class="form-label">Customer Name</label>
+                                <input type="text" name="name" class="form-control form-control-lg"
+                                    placeholder="Enter customer name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" name="phone" class="form-control form-control-lg"
+                                    placeholder="Enter phone number">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Room</label>
+                                <input type="text" name="room" class="form-control form-control-lg"
+                                    placeholder="Enter room number">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Rating</label>
+                                <select name="rating" class="form-select form-select-lg">
+                                    <option value="1">⭐</option>
+                                    <option value="2">⭐⭐</option>
+                                    <option value="3">⭐⭐⭐</option>
+                                    <option value="4">⭐⭐⭐⭐</option>
+                                    <option value="5">⭐⭐⭐⭐⭐</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Feedback</label>
+                                <textarea name="message" class="form-control form-control-lg" rows="4"
+                                    placeholder="Write feedback..."></textarea>
+                            </div>
+
+                            <!--IMAGE UPLOAD SECTION -->
+                            <div class="mb-3">
+                                <label class="form-label">Upload Customer Image</label>
+                                <input type="file" name="image" class="form-control form-control-lg">
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-info w-100 btn-lg">
+                                Submit Feedback
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Right Side Feedback Table -->
+            <div class="col-md-8">
+
+                <div class="card mb-4">
+
+                    <div class="card-header">
+
+                        <h3 class="card-title">Customer Feedback List</h3>
+
+                        <div class="card-tools">
+
+                            <div class="input-group input-group-sm" style="width:200px;">
+                                <input type="text" class="form-control" placeholder="Search">
+                                <div class="input-group-append">
+                                    <button class="btn btn-default">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-body table-responsive">
+
+                        <table class="table table-hover table-sm w-100">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Room</th>
+                                    <th>Rating</th>
+                                    <th>Feedback</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+                                {% for f in feedbacks %}
+                                <tr>
+                                    <td>{{ f.id }}</td>
+                                    <td>{{ f.name }}</td>
+                                    <td>{{ f.phone }}</td>
+                                    <td>{{ f.room }}</td>
+
+                                    <!-- ⭐ Stars -->
+                                    <td>
+                                        {% for i in "12345" %}
+                                        {% if forloop.counter <= f.rating %} <span style="color: gold; font-size:18px;">
+                                            ★</span>
+                                            {% else %}
+                                            <span style="color: #ccc; font-size:18px;">★</span>
+                                            {% endif %}
+                                            {% endfor %}
+                                    </td>
+
+                                    <td>{{ f.message }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="card-footer clearfix">
+
+                        <ul class="pagination pagination-sm m-0 float-end">
+
+                            <li class="page-item"><a class="page-link">&laquo;</a></li>
+                            <li class="page-item"><a class="page-link">1</a></li>
+                            <li class="page-item"><a class="page-link">2</a></li>
+                            <li class="page-item"><a class="page-link">3</a></li>
+                            <li class="page-item"><a class="page-link">&raquo;</a></li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

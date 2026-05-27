@@ -1,0 +1,251 @@
+{% extends "admin/base.html" %}
+
+{% load static %}
+
+{% block main_content %}
+
+<!--begin::App Main-->
+<main class="app-main">
+
+  <!-- Header -->
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-sm-6">
+          <h3 class="mb-0">Add Room</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-content">
+    <div class="container-fluid">
+
+      <div class="row g-4">
+
+        <!-- FORM -->
+        <div class="col-md-6">
+          <div class="card card-primary card-outline mb-4">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert 
+                {% if message.tags == 'success' %}alert-success
+                {% elif message.tags == 'error' %}alert-danger
+                {% endif %}
+                alert-dismissible fade show py-2 px-3 mb-3 small shadow-sm" role="alert"
+              style="font-size: 13px; border-radius: 8px;">
+
+              {{ message }}
+
+              <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+
+            <div class="card-header">
+              <div class="card-title">Add Room</div>
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+
+              <div class="card-body">
+
+                <!-- Room Number -->
+                <div class="mb-3">
+                  <label>Room Number</label>
+                  <input type="text" class="form-control" name="room_number">
+                </div>
+
+                <!-- Room Type -->
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Room Type</label>
+                 <select name="room_type" class="form-control">
+                    {% for type in room_types %}
+                        <option value="{{ type.id }}"
+                            {% if room and room.room_type and room.room_type.id == type.id %}selected{% endif %}>
+                            {{ type.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+                </div>
+
+                <!-- Capacity -->
+                <div class="mb-3">
+                  <label>Room Capacity</label>
+                  <div class="row">
+                    <div class="col">
+                      <input type="number" class="form-control" name="adults" placeholder="Max Adults">
+                    </div>
+                    <div class="col">
+                      <input type="number" class="form-control" name="children" placeholder="Max Children">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bed Type -->
+                <div class="mb-3">
+                  <label>Bed Type</label><br>
+                  <input type="checkbox" name="bed_single"> Single
+                  <input type="checkbox" name="bed_double"> Double
+                  <input type="checkbox" name="bed_triple"> Triple
+                </div>
+
+                <!-- Facilities -->
+                <div class="mb-3">
+                  <label>Facilities</label><br>
+                  <input type="checkbox" name="ac"> AC
+                  <input type="checkbox" name="non_ac"> Non-AC
+                  <input type="checkbox" name="tv"> TV
+                  <input type="checkbox" name="wifi"> WiFi
+                  <input type="checkbox" name="gym"> Gym
+                  <input type="checkbox" name="parking"> Parking
+                </div>
+
+                <!-- Food -->
+                <div class="mb-3">
+                  <label>Food Options</label><br>
+                  <input type="checkbox" name="breakfast"> Breakfast
+                  <input type="checkbox" name="lunch"> Lunch
+                  <input type="checkbox" name="dinner"> Dinner
+                  <input type="checkbox" name="all_meals"> All Meals
+                </div>
+
+                <!-- Room Price -->
+                <div class="mb-3">
+                  <label>Room Price (Per Room)</label>
+                  <input type="number" class="form-control" id="room_price" name="room_price">
+                </div>
+
+                <!-- Food Price -->
+                <div class="mb-3">
+                  <label>Food Price</label>
+                  <input type="number" class="form-control" id="food_price" name="food_price">
+                </div>
+
+                <!-- Total Price -->
+                <div class="mb-3">
+                  <label>Total Amount</label>
+                  <input type="number" class="form-control" name="total_amount" id="total_price" readonly>
+                </div>
+
+                <!-- Image -->
+                <div class="input-group mb-3">
+                  <input type="file" class="form-control" name="room_image">
+                  <label class="input-group-text">Upload</label>
+                </div>
+
+                <!-- Status -->
+                <div class="mb-3 form-check">
+                  <input type="checkbox" class="form-check-input" name="featured">
+                  <label class="form-check-label">featured Room</label>
+                </div>
+
+              </div>
+
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Add Room</button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+        <!-- TABLE -->
+
+        <!-- TABLE -->
+        <div class="col-md-6" style="min-width: 0;">
+          <div class="card shadow-sm border-0 rounded-3">
+
+            <div class="card-header bg-dark text-white">
+              <h5 class="mb-0">Room List</h5>
+            </div>
+
+            <div class="card-body p-0">
+
+              <!-- ✅ Responsive Wrapper -->
+              <div style="overflow-x:auto; width:100%;">
+
+                <table class="table table-hover table-bordered mb-0" style="white-space: nowrap;">
+
+                  <thead class="table-light text-center">
+                    <tr>
+                      <th>id</th>
+                      <th>Room no</th>
+                      <th> Room Type</th>
+                      <th>Room Capacity</th>
+                      <th>Room Beds</th>
+                      <th>Room Facilities</th>
+                      <th>Food Option</th>
+                      <th>Room Price</th>
+                      <th>Food Price</th>
+                      <th>Total Amount</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+
+                  <tbody class="text-center align-middle">
+                    {% for room in rooms %}
+                    <tr>
+                      <td>{{ forloop.counter }}</td>
+                      <td><span class="fw-bold">{{ room.room_number }}</span></td>
+                      <td><span class="badge bg-info">{{ room.room_type.name }}</span></td>
+                      <td>Adult:{{ room.adults }} <br>Child: {{ room.children }}</td>
+                      <td>{{ room.bed_type }}</td>
+                      <td>{{ room.facilities }}</td>
+                      <td>{{ room.food }}</td>
+                      <td>{{ room.room_price }}</td>
+                      <td>{{ room.food_price }}</td>
+                      <td><span class="text-success fw-bold">{{ room.total_amount }}</span></td>
+                      <td>
+                        {% if room.featured %}
+                        <span class="badge bg-danger">Not Available</span>
+                        {% else %}
+                        <span class="badge bg-success"> Available</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <a href="{% url 'addroom_edit_button' room.id %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'addroom_delete_button' room.id %}" class="btn btn-sm btn-danger">Delete</a>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- SCRIPT -->
+  <script>
+    const roomPrice = document.getElementById('room_price');
+    const foodPrice = document.getElementById('food_price');
+    const totalPrice = document.getElementById('total_price');
+
+    function calculateTotal() {
+      let room = parseFloat(roomPrice.value) || 0;
+      let food = parseFloat(foodPrice.value) || 0;
+      totalPrice.value = room + food;
+    }
+
+    roomPrice.addEventListener('input', calculateTotal);
+    foodPrice.addEventListener('input', calculateTotal);
+
+  </script>
+</main>
+
+
+
+
+{% endblock %}

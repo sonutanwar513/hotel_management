@@ -1,0 +1,158 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<main class="app-main">
+
+    <div class="container-fluid pt-3">
+
+        <div class="row">
+
+            <!-- Left Side Add Customer Form -->
+            <div class="col-md-4">
+                <div class="card card-primary card-outline mb-4">
+
+                    <div class="card-header">
+                        <div class="card-title">Add Customer</div>
+                    </div>
+
+                    <form method="POST">
+                          {% csrf_token %}
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label class="form-label">Customer Name</label>
+                                <input name="name" type="text" class="form-control" placeholder="Enter customer name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" class="form-control" placeholder="Enter phone number" name="phone">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" placeholder="Enter email" name="email">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control" rows="3" placeholder="Enter address"
+                                    name="address"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">ID Proof</label>
+                                <select class="form-select" name="id_proof">
+                                    <option>Aadhar Card</option>
+                                    <option>Voter ID</option>
+                                    <option>Driving License</option>
+                                    <option>Passport</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">ID Number</label>
+                                <input type="text" class="form-control" placeholder="Enter ID number" name="id_number">
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Add Customer</button>
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+
+            <!-- Right Side Customer Table -->
+            <div class="col-md-8">
+
+                <div class="card mb-4">
+
+                    <div class="card-header">
+                        <h3 class="card-title">Customer List</h3>
+
+                        <!-- 🔍 SEARCH FORM -->
+                        <div class="card-tools">
+                            <form method="get">
+                                <div class="input-group input-group-sm" style="width:200px;">
+                                    <input type="text" name="search" class="form-control" placeholder="Search"
+                                        value="{{ request.GET.search }}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-default">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card-body table-responsive">
+
+                        <table class="table table-hover table-sm w-100">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Address</th>
+                                    <th>ID Proof</th>
+                                    <th>ID Number</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                        <tbody>
+
+                            {% for c in customers %}
+                            <tr>
+                                <td>{{ c.id }}</td>
+                                <td>{{ c.name }}</td>
+                                <td>{{ c.phone }}</td>
+                                <td>{{ c.email }}</td>
+                                <td>{{ c.address }}</td>
+                                <td>{{ c.id_proof }}</td>
+                                <td>{{ c.id_number }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">No Data Found</td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- 📄 PAGINATION (optional future use) -->
+                    <div class="card-footer clearfix">
+                        <ul class="pagination pagination-sm m-0 float-end">
+                            <li class="page-item"><a class="page-link">&laquo;</a></li>
+                            <li class="page-item"><a class="page-link">1</a></li>
+                            <li class="page-item"><a class="page-link">&raquo;</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

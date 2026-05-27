@@ -1,0 +1,167 @@
+{% extends 'admin/base.html' %}
+
+{% block main_content %}
+
+<div class="container-fluid mt-4">
+
+    <h3 class="mb-3">Manage Bookings</h3>
+
+    <div class="row">
+
+        <!-- LEFT SIDE (SEARCH FILTER) -->
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+
+                <h5 class="mb-3">Search Booking</h5>
+
+                <form method="get">
+
+                    <div class="mb-3">
+                        <label>Booking ID</label>
+                        <input type="number" name="booking_id" class="form-control" placeholder="Enter Booking ID">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Customer Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Customer Name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="text" name="email" class="form-control" placeholder="Email">
+                    </div>
+
+                    <!-- ✅ Phone (NEW) -->
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" class="form-control" name="phone" placeholder="Enter number">
+                        </div>
+                    </div>
+
+                    <select name="room_type" class="form-control mb-2">
+                        <option value="">Room Type</option>
+                        {% for rt in room_types %}
+                        <option value="{{ rt.id }}">{{ rt.name }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="status" class="form-control mb-2">
+                        <option value="">Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                    <button class="btn btn-primary w-100 mt-2">Search</button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE (BOOKING TABLE) -->
+        <div class="col-md-9">
+            <div class="card p-3 shadow-sm">
+
+                <h5 class="mb-3">Booking List</h5>
+
+                <div style="overflow-x: auto;">
+
+                    <table class="table table-bordered table-hover" style="min-width: 1200px;">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th> <!-- ✅ ADDED -->
+                                <th>Adults</th>
+                                <th>Child</th>
+                                <th>Room Type</th>
+                                <th>Room No</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for b in bookings %}
+                            <tr>
+                                <td>{{ b.id }}</td>
+                                <td>{{ b.name }}</td>
+                                <td>{{ b.email }}</td>
+
+                                <!-- ✅ PHONE (from customer) -->
+                                <td>
+                                    {% if b.customer %}
+                                    {{ b.customer.phone }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ b.adult }}</td> <!-- ✅ FIX -->
+                                <td>{{ b.child }}</td>
+
+                                <td>
+                                    {% if b.room_type %}
+                                    {{ b.room_type.name }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if b.room %}
+                                    {{ b.room.room_number }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ b.checkin }}</td>
+                                <td>{{ b.checkout }}</td>
+
+                                <td>
+                                    {% if b.status == "pending" %}
+                                    <span class="badge bg-warning">Pending</span>
+                                    {% elif b.status == "confirmed" %}
+                                    <span class="badge bg-success">Confirmed</span>
+                                    {% elif b.status == "cancelled" %}
+                                    <span class="badge bg-danger">Cancelled</span>
+                                    {% else %}
+                                    <span class="badge bg-primary">Completed</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'delete_booking' b.id %}" class="btn btn-danger btn-sm">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="12" class="text-center">No bookings found</td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

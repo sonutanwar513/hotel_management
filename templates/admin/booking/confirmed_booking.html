@@ -1,0 +1,227 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<main class="app-main">
+
+    <div class="container-fluid pt-3">
+        <div class="row">
+
+            <!-- LEFT SIDE FORM -->
+            <div class="col-md-4">
+                <div class="card card-success card-outline mb-4">
+
+                    <div class="card-header">
+                        <div class="card-title">Confirm Booking</div>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label>Booking ID</label>
+                                <input type="text" name="booking_id" class="form-control"
+                                    value="{{ request.GET.booking_id }}" placeholder="Booking ID">
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Customer Name</label>
+                                <input type="text" name="name" class="form-control"
+                                    value="{{ request.GET.name }}" placeholder="Customer Name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Email</label>
+                                <input type="text" name="email" class="form-control"
+                                    value="{{ request.GET.email }}" placeholder="Email">
+                            </div>
+
+                             <!-- ✅ Phone (NEW) -->
+                                    <div class="col-md-12">
+                                        <label>Phone</label>
+                                        <input type="text" class="form-control" name="phone" required>
+                                    </div>
+
+                            <div class="mb-3">
+                                <label>Check In</label>
+                                <input type="date" name="checkin" class="form-control"
+                                    value="{{ request.GET.checkin }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Check Out</label>
+                                <input type="date" name="checkout" class="form-control"
+                                    value="{{ request.GET.checkout }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Adults</label>
+                                <input type="number" name="adult" class="form-control"
+                                    value="{{ request.GET.adult }}" placeholder="Adults">
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Children</label>
+                                <input type="number" name="child" class="form-control"
+                                    value="{{ request.GET.child }}" placeholder="Children">
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Select Room Type</label>
+                                <select name="room_type" class="form-control" onchange="filterRooms(this.value)">
+                                    <option value="">Select Room Types</option>
+
+                                    {% for type in room_types %}
+                                    <option value="{{ type.id }}"
+                                        {% if request.GET.room_type == type.id|stringformat:"s" %}selected{% endif %}>
+                                        {{ type.name }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Select Room</label>
+                                <select name="room" class="form-control">
+                                    <option value="">select room</option>
+
+                                    {% for r in rooms %}
+                                    <option value="{{ r.id }}">
+                                        Room {{ r.room_number }} - {{ r.room_type.name }}
+                                    </option>
+                                    {% endfor %}
+
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Status</label>
+                                <select class="form-control" name="status">
+                                    <option value="confirmed" selected>Confirmed</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-success">Confirm Booking</button>
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE TABLE -->
+            <div class="col-md-8">
+
+                <div class="card mb-4">
+
+                    <div class="card-header">
+                        <h3 class="card-title">Confirmed Bookings</h3>
+
+                        <div class="card-tools">
+                            <div class="input-group input-group-sm" style="width:200px;">
+                                <input type="text" class="form-control" placeholder="Search">
+                                <div class="input-group-append">
+                                    <button class="btn btn-default">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body table-responsive p-0">
+
+                        <table class="table table-hover table-sm">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Adults</th>
+                                    <th>Children</th>
+                                    <th>Room Type</th>
+                                    <th>Room No</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for booking in bookings %}
+                                <tr>
+                                    <td>{{ booking.id }}</td>
+                                    <td>{{ booking.name }}</td>
+                                    <td>{{ booking.email }}</td>
+                                    <td>{{ booking.phone }}</td>
+                                    <td>{{ booking.checkin }}</td>
+                                    <td>{{ booking.checkout }}</td>
+                                    <td>{{ booking.adult }}</td>
+                                    <td>{{ booking.child }}</td>
+                                    <td>{{ booking.room_type.name }}</td>
+                                    <td>{{ booking.room.room_number|default:"Not Assigned" }}</td>
+
+                                    <td>
+                                        {% if booking.status == "confirmed" %}
+                                        <span class="badge bg-success">Confirmed</span>
+                                        {% elif booking.status == "pending" %}
+                                        <span class="badge bg-warning">Pending</span>
+                                        {% else %}
+                                        <span class="badge bg-danger">Cancelled</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <a href="{% url 'delete_booking' booking.id %}"
+                                            class="btn btn-danger btn-sm">Delete
+                                        </a>
+                                    </td>
+
+                                </tr>
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+</main>
+
+<!-- ✅ FIXED SCRIPT -->
+<script>
+function filterRooms(roomTypeId) {
+
+    let params = new URLSearchParams();
+
+    // 🔥 form values preserve करो
+    document.querySelectorAll("input, select").forEach(el => {
+        if (el.name && el.value) {
+            params.set(el.name, el.value);
+        }
+    });
+
+    // room type update
+    if (roomTypeId) {
+        params.set("room_type", roomTypeId);
+    }
+
+    window.location.search = params.toString();
+}
+</script>
+
+{% endblock %}

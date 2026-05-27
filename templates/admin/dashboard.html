@@ -1,0 +1,291 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+
+
+{% block main_content %}
+<main class="app-main">
+<!--begin::App Content Header-->
+<div class="app-content-header">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="mb-0">Dashboard</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+<!--end::App Content Header-->
+<!--begin::App Content-->
+<div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <!--begin::Col-->
+            <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 1-->
+                <div class="small-box text-bg-primary">
+                    <div class="inner">
+                        <h3>{{ confirmed_bookings }}</h3>
+                        <p>Confirmed Bookings</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z">
+                        </path>
+                    </svg>
+                    <a href="{% url 'confirmed_booking' %}"
+                        class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+                        More info <i class="bi bi-link-45deg"></i>
+                    </a>
+                </div>
+                <!--end::Small Box Widget 1-->
+            </div>
+            <!--end::Col-->
+            <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 2-->
+                <div class="small-box text-bg-success">
+                    <div class="inner">
+                        <h3>{{ total_rooms_count }}</h3>
+                        <p>Total Rooms</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z">
+                        </path>
+                    </svg>
+                    <a href="{% url 'room_availability' %}"
+                        class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+                        More info <i class="bi bi-link-45deg"></i>
+                    </a>
+                </div>
+                <!--end::Small Box Widget 2-->
+            </div>
+            <!--end::Col-->
+            <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 3-->
+                <div class="small-box text-bg-warning">
+                    <div class="inner">
+                        <h3>{{ pending_bookings }}</h3>
+                        <p>Pending Bookings</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z">
+                        </path>
+                    </svg>
+                    <a href="{% url 'new_booking' %}"
+                        class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover">
+                        More info <i class="bi bi-link-45deg"></i>
+                    </a>
+                </div>
+                <!--end::Small Box Widget 3-->
+            </div>
+            <!--end::Col-->
+            <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 4-->
+                <div class="small-box text-bg-danger">
+                    <div class="inner">
+                        <h3>{{ cancelled_bookings }}</h3>
+                        <p>Cancelled Bookings</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path clip-rule="evenodd" fill-rule="evenodd"
+                            d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z">
+                        </path>
+                        <path clip-rule="evenodd" fill-rule="evenodd"
+                            d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z">
+                        </path>
+                    </svg>
+                    <a href="{% url 'cancelled_booking' %}"
+                        class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+                        More info <i class="bi bi-link-45deg"></i>
+                    </a>
+                </div>
+                <!--end::Small Box Widget 4-->
+            </div>
+            <!--end::Col-->
+        </div>
+        <!--end::Row-->
+        <!--begin::Row-->
+        <div class="row">
+
+            <!-- LEFT GRAPH CARD -->
+            <div class="col-lg-8 connectedSortable">
+
+                <div class="card shadow border-0 rounded-4 mb-4">
+
+                    <div class="card-header bg-white border-0 pt-4 pb-2 px-4">
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <h3 class="card-title fw-bold mb-1">
+                                    Monthly Booking & Revenue Report
+                                </h3>
+                                <p class="text-muted mb-0">
+                                    Track bookings and monthly hotel revenue performance
+                                </p>
+                            </div>
+
+                            <div>
+                                <button class="btn btn-sm btn-light border rounded-pill px-3">
+                                    This Year
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card-body px-4 pb-4">
+                        <div id="revenue-chart" data-labels='{{ chart_labels|safe }}'
+                            data-bookings='{{ booking_data|safe }}' data-revenue='{{ revenue_data|safe }}'
+                            style="height: 380px;"></div>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- /.LEFT GRAPH CARD -->
+
+
+            <!-- RIGHT SUMMARY CARD -->
+            <div class="col-lg-4 connectedSortable">
+
+                <div class="card border-0 shadow rounded-4 mb-4 overflow-hidden">
+
+                    <!-- Header -->
+                    <div class="card-header border-0 bg-primary text-white pt-4 pb-3 px-4">
+
+                        <h3 class="card-title fw-bold mb-1">
+                            Performance Summary
+                        </h3>
+
+                        <p class="mb-0 opacity-75">
+                            Hotel monthly insights & performance
+                        </p>
+
+                    </div>
+
+                    <!-- Body -->
+                    <div class="card-body p-4 bg-white">
+
+                        <!-- Highest Booking -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h6 class="mb-1 fw-semibold">
+                                    Highest Booking Month
+                                </h6>
+                                <small class="text-muted">
+                                    Best booking performance
+                                </small>
+                            </div>
+
+                            <div class="text-end">
+                                <h5 class="fw-bold text-success mb-0">
+                                    {{ highest_booking_month }}
+                                </h5>
+                                <small class="text-muted">
+                                    {{ highest_booking_count }} Bookings
+                                </small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Highest Revenue -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h6 class="mb-1 fw-semibold">
+                                    Highest Revenue Month
+                                </h6>
+                                <small class="text-muted">
+                                    Maximum earning month
+                                </small>
+                            </div>
+
+                            <div class="text-end">
+                                <h5 class="fw-bold text-primary mb-0">
+                                    {{ highest_revenue_month }}
+                                </h5>
+                                <small class="text-muted">
+                                    ₹{{ highest_revenue }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Lowest Performance -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h6 class="mb-1 fw-semibold">
+                                    Lowest Performance
+                                </h6>
+                                <small class="text-muted">
+                                    Needs improvement
+                                </small>
+                            </div>
+
+                            <div class="text-end">
+                                <h5 class="fw-bold text-danger mb-0">
+                                    {{ lowest_month }}
+                                </h5>
+                                <small class="text-muted">
+                                    Low Revenue
+                                </small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Pending Payments -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 fw-semibold">
+                                    Pending Payments
+                                </h6>
+                                <small class="text-muted">
+                                    Unpaid customer amount
+                                </small>
+                            </div>
+
+                            <div class="text-end">
+                                <h5 class="fw-bold text-warning mb-0">
+                                    ₹{{ pending_payment_total }}
+                                </h5>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- /.RIGHT SUMMARY CARD -->
+
+        </div>
+        <!-- /.row -->
+
+    </div>
+    <!--end::Container-->
+</div>
+<!--end::App Content-->
+ <script src="{% static 'admin/js/dashboard.js' %}"></script> 
+ </main>  
+
+{% endblock %}

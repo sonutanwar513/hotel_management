@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ff7a18, #ffb347, #ff6a00, #ff9966);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 350px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            transform: scale(1.03);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ff7a18, #ffb347);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-btn:active::after {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.3);
+            top: -50%;
+            left: -50%;
+            border-radius: 50%;
+            animation: ripple 0.6s linear;
+        }
+
+        @keyframes ripple {
+            from {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ✅ SMALL + PRO ERROR BOX */
+        .error {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            background: rgba(255, 0, 0, 0.12);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            width: fit-content;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .error::before {
+            content: "⚠";
+            font-size: 12px;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-4px);
+            }
+
+            50% {
+                transform: translateX(4px);
+            }
+
+            75% {
+                transform: translateX(-4px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .shake {
+            animation: shake 0.3s;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .circle1 {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 15%;
+        }
+
+        .circle2 {
+            width: 180px;
+            height: 180px;
+            bottom: 10%;
+            right: 15%;
+        }
+
+        .circle3 {
+            width: 80px;
+            height: 80px;
+            top: 70%;
+            left: 40%;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="floating-circle circle1"></div>
+    <div class="floating-circle circle2"></div>
+    <div class="floating-circle circle3"></div>
+
+    <div class="login-container" id="box">
+        <h2>Admin Login</h2>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="error">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'accounts:admin_login_post' %}">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <input type="text" name="username" id="username" placeholder="Username">
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" id="password" placeholder="Password">
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+
+        </form>
+
+        <div class="error" id="error" style="display:none;">Invalid credentials!</div>
+    </div>
+
+    <script>
+        function login() {
+            let username = document.getElementById('username').value;
+            let password = document.getElementById('password').value;
+            let box = document.getElementById('box');
+
+            if (!username || !password) {
+                showError("All fields are required!");
+                shakeBox(box);
+                return false;
+            }
+            return true;
+        }
+
+        function showError(msg) {
+            let error = document.getElementById('error');
+            error.innerText = msg;
+            error.style.display = "inline-flex";
+
+            setTimeout(() => {
+                error.style.display = "none";
+            }, 3000);
+        }
+
+        function shakeBox(el) {
+            el.classList.add("shake");
+            setTimeout(() => el.classList.remove("shake"), 300);
+        }
+    </script>
+
+</body>
+
+</html>`

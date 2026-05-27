@@ -1,0 +1,204 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<main class="app-main">
+<div class="container-fluid pt-4">
+
+    <!-- HEADER -->
+    <div class="card shadow border-0 mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center">
+
+            <div>
+                <h2 class="mb-1 fw-bold text-primary">Staff Attendance Dashboard</h2>
+                <p class="text-muted mb-0">Hotel staff attendance management system</p>
+            </div>
+
+            <button class="btn btn-primary">
+                Today Attendance
+            </button>
+
+        </div>
+    </div>
+
+    <div class="row">
+
+        <!-- LEFT FORM -->
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+                    <h5 class="fw-bold mb-0">Mark Attendance</h5>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="card-body">
+
+                        <!-- STAFF -->
+                        <div class="mb-3">
+                            <label>Staff</label>
+                            <select name="staff_id" class="form-control" required>
+                                <option value="">Select Staff</option>
+                                {% for s in staffs %}
+                                    <option value="{{ s.id }}">
+                                        {{ s.name }} ({{ s.role }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- DATE -->
+                        <div class="mb-3">
+                            <label>Date</label>
+                            <input type="date" name="date" class="form-control" required>
+                        </div>
+
+                        <!-- CHECK IN -->
+                        <div class="mb-3">
+                            <label>Check In</label>
+                            <input type="time" name="check_in" class="form-control">
+                        </div>
+
+                        <!-- CHECK OUT -->
+                        <div class="mb-3">
+                            <label>Check Out</label>
+                            <input type="time" name="check_out" class="form-control">
+                        </div>
+
+                        <!-- SHIFT -->
+                        <div class="mb-3">
+                            <label>Shift</label>
+                            <select name="shift" class="form-control">
+                                <option>Morning Shift</option>
+                                <option>Evening Shift</option>
+                                <option>Night Shift</option>
+                                <option>Full Day</option>
+                                <option>Half Day</option>
+                            </select>
+                        </div>
+
+                        <!-- STATUS -->
+                        <div class="mb-3">
+                            <label>Status</label>
+                            <select name="status" class="form-control" required>
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
+                                <option value="Half Day">Half Day</option>
+                            </select>
+                        </div>
+
+                        <!-- REMARKS -->
+                        <div class="mb-3">
+                            <label>Remarks</label>
+                            <textarea name="remarks" class="form-control" rows="3"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer">
+                        <button class="btn btn-success w-100">
+                            Save Attendance
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT TABLE -->
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header d-flex justify-content-between">
+
+                    <h5 class="fw-bold mb-0">Attendance Records</h5>
+
+                    <input type="text" class="form-control w-25" placeholder="Search..." id="searchInput">
+
+                </div>
+
+                <div class="card-body table-responsive">
+
+                    <table class="table table-bordered table-hover text-center">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Staff</th>
+                                <th>Role</th>
+                                <th>Date</th>
+                                <th>In</th>
+                                <th>Out</th>
+                                <th>Shift</th>
+                                <th>Status</th>
+                                <th>Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for a in attendance %}
+                            <tr>
+                                <td>{{ a.id }}</td>
+
+                                <!-- ✔ FIXED FK -->
+                                <td>{{ a.Staff.name }}</td>
+                                <td>{{ a.Staff.role }}</td>
+
+                                <td>{{ a.date }}</td>
+                                <td>{{ a.check_in }}</td>
+                                <td>{{ a.check_out }}</td>
+                                <td>{{ a.shift }}</td>
+
+                                <td>
+                                    {% if a.status == 'Present' %}
+                                        <span class="badge bg-success">Present</span>
+
+                                    {% elif a.status == 'Half Day' %}
+                                        <span class="badge bg-warning text-dark">Half Day</span>
+
+                                    {% else %}
+                                        <span class="badge bg-danger">Absent</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ a.remarks }}</td>
+
+                                <td>
+                                    <a href="{% url 'delete_attendance' a.id %}"
+                                       class="btn btn-sm btn-danger">
+                                        Delete
+                                    </a>
+                                </td>
+
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="10">No attendance found</td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</main>
+
+{% endblock %}

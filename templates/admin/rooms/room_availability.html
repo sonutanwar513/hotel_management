@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block main_content %}
+
+<div class="container mt-4">
+
+<h3>Room Availability</h3>
+
+<div class="row">
+
+<!-- AVAILABLE -->
+<div class="col-md-4">
+<div class="card">
+<div class="card-header bg-success text-white">Available Rooms</div>
+<div class="card-body">
+{% for room in available_rooms %}
+    <p>Room {{ room.room_number }} - {{ room.room_type.name }}</p>
+{% empty %}
+    <p>No Available Rooms</p>
+{% endfor %}
+</div>
+</div>
+</div>
+
+<!-- BOOKED -->
+<div class="col-md-4">
+<div class="card">
+<div class="card-header bg-danger text-white">Booked Rooms</div>
+<div class="card-body">
+{% for room in booked_rooms %}
+    <p>Room {{ room.room_number }} - {{ room.room_type.name }}</p>
+{% empty %}
+    <p>No Booked Rooms</p>
+{% endfor %}
+</div>
+</div>
+</div>
+
+<!-- RESERVED -->
+<div class="col-md-4">
+<div class="card">
+<div class="card-header bg-warning">Pending Rooms</div>
+<div class="card-body">
+{% for booking in reserved_bookings %}
+    <p>
+        {{ booking.name }} - 
+        {{ booking.room_type.name }}
+    </p>
+{% empty %}
+    <p>No Pending Rooms</p>
+{% endfor %}
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+{% endblock %}

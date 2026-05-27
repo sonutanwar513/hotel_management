@@ -1,0 +1,104 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<main class="app-main">
+
+    <div class="container-fluid pt-3">
+
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3 class="card-title">Customer List</h3>
+
+                        <div class="card-tools">
+
+                            <div class="input-group input-group-sm" style="width:200px;">
+
+                                <input type="text" class="form-control" placeholder="Search Customer">
+
+                                <div class="input-group-append">
+                                    <button class="btn btn-default">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-body table-responsive">
+
+                        <table class="table table-hover table-sm w-100">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Address</th>
+                                    <th>ID Proof</th>
+                                    <th>ID Number</th>
+                                    <th style="width:120px">Action</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+                                {% for c in customers %}
+                                <tr>
+                                    <td>{{ c.id }}</td>
+                                    <td>{{ c.name }}</td>
+                                    <td>{{ c.phone }}</td>
+                                    <td>{{ c.email }}</td>
+                                    <td>{{ c.address }}</td>
+                                    <td>{{ c.id_proof }}</td>
+                                    <td>{{ c.id_number }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="card-footer clearfix">
+
+                        <ul class="pagination pagination-sm m-0 float-end">
+
+                            <li class="page-item"><a class="page-link">&laquo;</a></li>
+                            <li class="page-item"><a class="page-link">1</a></li>
+                            <li class="page-item"><a class="page-link">2</a></li>
+                            <li class="page-item"><a class="page-link">3</a></li>
+                            <li class="page-item"><a class="page-link">&raquo;</a></li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

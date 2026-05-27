@@ -1,0 +1,138 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<main class="app-main">
+
+    <div class="container-fluid pt-3">
+
+        <!-- PAGE TITLE -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Staff List</h3>
+            <a href="{% url 'add_staff' %}" class="btn btn-primary">
+                + Add Staff
+            </a>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="card mb-3 p-3">
+            <form method="GET" class="row g-2">
+                <div class="col-md-4">
+                    <input type="text" name="search" class="form-control" placeholder="Search by name or phone">
+                </div>
+                <div class="col-md-3">
+                    <select name="role" class="form-control">
+                        <option value="">All Roles</option>
+                        <option>Manager</option>
+                        <option>Receptionist</option>
+                        <option>Cleaner</option>
+                        <option>Chef</option>
+                        <option>Security</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-success w-100">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- STAFF TABLE -->
+        <div class="card">
+
+            <div class="card-header">
+                <h3 class="card-title">All Staff</h3>
+            </div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Role</th>
+                            <th>Salary</th>
+                            <th>Joining Date</th>
+                            <th style="width:120px;">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for s in staff %}
+                        <tr>
+                            <td>{{ s.id }}</td>
+
+                            <td>
+                                {% if s.image %}
+                                    <img src="{{ s.image.url }}" 
+                                         style="width:50px;height:50px;object-fit:cover;border-radius:10px;">
+                                {% else %}
+                                    <img src="{% static 'admin/dist/img/user2-160x160.jpg' %}" 
+                                         style="width:50px;height:50px;border-radius:10px;">
+                                {% endif %}
+                            </td>
+
+                            <td><strong>{{ s.name }}</strong></td>
+                            <td>{{ s.phone }}</td>
+                            <td>{{ s.email }}</td>
+                            <td>{{ s.address }}</td>
+
+                            <!-- ✅ ROLE BADGE -->
+                            <td>
+                                {% if s.role == "Manager" %}
+                                    <span class="badge bg-success">Manager</span>
+                                {% elif s.role == "Receptionist" %}
+                                    <span class="badge bg-primary">Receptionist</span>
+                                {% elif s.role == "Cleaner" %}
+                                    <span class="badge bg-secondary">Cleaner</span>
+                                {% elif s.role == "Chef" %}
+                                    <span class="badge bg-warning text-dark">Chef</span>
+                                {% elif s.role == "Security" %}
+                                    <span class="badge bg-dark">Security</span>
+                                {% else %}
+                                    <span class="badge bg-light text-dark">{{ s.role }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td>₹ {{ s.salary }}</td>
+                            <td>{{ s.joining_date }}</td>
+
+                            <td>
+                                <a href="#" class="btn btn-sm btn-info">Edit</a>
+
+                                <a href="{% url 'delete_staff' s.id %}" 
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Delete this staff?')">
+                                   Delete
+                                </a>
+                            </td>
+
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="10" class="text-center text-muted">
+                                No staff found
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}
